@@ -151,6 +151,16 @@ npm install --no-audit --no-fund
 info "Installing server dependencies (includes tsx, better-sqlite3, sharp)..."
 npm --prefix server install --no-audit --no-fund
 
+# Ensure native addons (e.g. better-sqlite3) match the active Node.js ABI
+# (needed if node_modules existed before Node.js was upgraded)
+if ! node -e "const D = require('./server/node_modules/better-sqlite3'); new D(':memory:').close();" >/dev/null 2>&1; then
+  warn "better-sqlite3 native binary does not match Node $(node -v); rebuilding..."
+  npm --prefix server rebuild better-sqlite3
+  node -e "const D = require('./server/node_modules/better-sqlite3'); new D(':memory:').close();" \
+    || fail "better-sqlite3 still failed to load after rebuild."
+  ok "Rebuilt better-sqlite3 for Node $(node -v)."
+fi
+
 info "Installing client dependencies..."
 npm --prefix client install --no-audit --no-fund
 

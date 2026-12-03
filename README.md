@@ -30,6 +30,9 @@ A fast, self-hosted browser-based 3D layout, lighting, and rendering studio for 
 
 ## Quick Start (Local Development)
 
+Quick way is to run the install.sh script in the scripts folder. This will install dependencies, build, run tests, produce an install report and run the site for the user to test.
+
+
 ### Prerequisites
 - **Node.js** 20+ and **npm** 10+
 
